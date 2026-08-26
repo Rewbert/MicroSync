@@ -1,0 +1,68 @@
+cabal-version:      3.0
+name:               MicroSync
+version:            0.1.0.0
+-- synopsis:
+-- description:
+license:            Apache-2.0
+license-file:       LICENSE
+author:             Rewbert
+maintainer:         krookr@chalmers.se
+-- copyright:
+category:           Network
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+-- extra-source-files:
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:
+        Data.FileChunking
+        Data.EventLog
+        Data.FileManifest
+        Data.Path
+        Data.Time
+
+        Process.Protocol
+        Process.FileTracker.API
+        Process.EventLogger.Logger
+        Process.FileTracker.ModifyDetector
+        Process.FileTracker.Tracker
+        Process.FileTracker.FileAccessor
+        Process.FolderManager.FolderScanner
+        Process.FolderManager.Manager
+        Process.Peer.Connector
+        Process.Peer.Peer
+        Process.MicroSync
+    -- other-modules:
+    -- other-extensions:
+    build-depends:    base, MicroCloudHaskell
+    hs-source-dirs:   src
+    default-language: Haskell2010
+
+test-suite microsync-props
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    main-is:          Main.hs
+    hs-source-dirs:   test
+    build-depends:
+        base,
+        bytestring,
+        QuickCheck,
+        MicroSync
+    default-language: Haskell2010
+
+executable MicroSync
+    import:           warnings
+    main-is:          Main.hs
+    -- other-modules:
+    -- other-extensions:
+    build-depends:
+        base,
+        MicroCloudHaskell,
+        MicroSync
+
+    hs-source-dirs:   app
+    default-language: Haskell2010
